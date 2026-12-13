@@ -38,6 +38,10 @@ export default function (eleventyConfig) {
     }).format(date instanceof Date ? date : new Date(date));
   });
 
+  eleventyConfig.addFilter("withStatus", (items, status) =>
+    (items || []).filter((item) => item.data.status === status)
+  );
+
   eleventyConfig.addFilter("ymd", (date) => {
     if (!date) return "";
     const d = date instanceof Date ? date : new Date(date);

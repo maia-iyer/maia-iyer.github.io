@@ -37,11 +37,12 @@ permalink: /
   </div>
 </section>
 
+{% set upcomingTalks = collections.talks | withStatus("upcoming") %}
+{% if upcomingTalks.length %}
 <section id="talks" class="section">
   <h2>Upcoming talks</h2>
   <ul class="list compact">
-    {% for item in collections.talks %}
-    {% if item.data.status == "upcoming" %}
+    {% for item in upcomingTalks %}
     <li class="list-item">
       <div class="list-main">
         <div class="talk-heading">
@@ -54,13 +55,13 @@ permalink: /
       </div>
       <span class="dates">{{ item.data.meta }}</span>
     </li>
-    {% endif %}
     {% endfor %}
   </ul>
   <p class="section-more">
     <a href="/professional/#talks">Past talks and more →</a>
   </p>
 </section>
+{% endif %}
 
 <section id="works" class="section">
   <h2>Highlighted works</h2>
